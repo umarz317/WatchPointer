@@ -15,7 +15,7 @@ No Wi-Fi, no servers: the watch talks straight to the Mac over Bluetooth.
 - **Point** like a laser pointer: the cursor goes where the top edge of the watch points. Works across all your displays.
 - **Tap** the pad to click, **hold** to drag, **right-click** button, **Digital Crown** to scroll.
 - **Center** re-aims the middle of the screen; **Pause** frees the cursor for your trackpad.
-- **Pair** with a Mac once; the watch only connects to that Mac until you unpair it.
+- **Pair** once with a 6-digit code; the Mac then ignores every other device.
 - **Notch panel** on the Mac: connection state, the watch's name and model, battery, live aim, and a pin to keep it open.
 - **Sky Shot**, a small light-gun style game to try it on.
 
@@ -27,37 +27,38 @@ No Wi-Fi, no servers: the watch talks straight to the Mac over Bluetooth.
 
 ## Run it
 
-### 1. Mac receiver
+### 1. Mac menu bar app
 
-```bash
-cd Mac
-swift run WatchPointer
-```
+Open `Watch/WatchPointer.xcodeproj`, pick the **WatchPointerMac** scheme and press **⌘R** (or build it with
+`xcodebuild -scheme WatchPointerMac`). Move `WatchPointer.app` to /Applications for daily use.
 
-The first time, macOS asks for **Bluetooth** access and for **Accessibility** access (System Settings › Privacy & Security › Accessibility) for your terminal app. Accessibility is what lets it move the cursor. Allow both, then run it again.
-
-It shows up in the notch (or the middle of the menu bar on Macs without one).
+The first time, macOS asks for **Bluetooth** and **Accessibility** access for *WatchPointer* (not Terminal).
+It lives in the menu bar: On/Off, connection status, Pair New Watch…, Forget, Launch at Login, Quit.
 
 ### 2. Watch app
 
-1. Open `Watch/WatchPointer.xcodeproj` in Xcode.
-2. In **Signing & Capabilities**, pick your team. If Xcode complains about the bundle identifier, change it to something of your own.
-3. Choose your Apple Watch as the run destination and press **⌘R**.
-4. Open WatchPointer on the watch and tap **Pair** next to your Mac.
+Pick the **WatchPointer** scheme, choose your Apple Watch as the run destination and press **⌘R**.
 
-### 3. Point
+In **Signing & Capabilities**, pick your team for both targets. If Xcode complains about the bundle identifier, change it to something of your own.
 
-Hold the watch like a remote with the top edge (12 o'clock) toward the screen. Point at the middle of the screen and tap **Center** to line it up.
+### 3. Pair (once)
+
+1. On the Mac: menu bar ⌚ › **Pair New Watch…**
+2. On the watch: tap **Pair** next to your Mac.
+3. Both show the same 6-digit code. Tap **Confirm** on the watch, then **Pair** on the Mac.
+
+### 4. Point
+
+Hold the watch like a remote with the top edge (12 o'clock) toward the screen. Point at the middle of the screen and tap **Center** to line it up. Center aims at whichever display the pointer is on.
 
 ## Settings
 
-All on the Mac, no reinstall needed:
-
 ```bash
-swift run WatchPointer 1.2               # speed: higher = less turn to reach the edges
-swift run WatchPointer steady=0.6        # steadier when holding still (default 0.8)
-swift run WatchPointer quick=0.02        # less lag on fast moves (default 0.01)
+defaults write io.loopbreak.watchpointer.mac speed 1.2    # higher = less turn to reach the edges
+defaults write io.loopbreak.watchpointer.mac steady 0.6   # steadier when holding still (default 0.8)
+defaults write io.loopbreak.watchpointer.mac quick 0.02   # less lag on fast moves (default 0.01)
 ```
+Then quit and reopen WatchPointer.
 
 ## Sky Shot
 
@@ -71,11 +72,18 @@ On the iPhone's Watch app, turn off **Passcode › Wrist Detection**, or the wat
 
 - **Watch** (`Watch/`): reads gravity and the gyroscope 100 times a second. Up/down comes from gravity, so it never drifts; left/right adds up turns around the vertical. Each sample is sent with the watch's timestamp.
 - **Mac** (`Mac/`): projects the aim onto the screen like a laser hitting a wall, smooths it with a [1€ filter](https://gery.casiez.net/1euro/) using the watch's timestamps, and moves the cursor 240 times a second on its own thread. Clicks land where you were pointing the moment your thumb touched the watch, so the tap's jolt doesn't move them.
-- **Bluetooth**: the Mac advertises a service; the watch connects and writes small packets (aim, click, drag, scroll, pause, info). The protocol is documented at the top of `Mac/Sources/WatchPointer/Receiver.swift`.
+- **Bluetooth**: the Mac advertises a service; the watch connects, authenticates, and writes small signed packets (aim, click, drag, scroll, pause, info). See Security below.
 
-## Security note
+## Security
 
-Pairing is chosen on the watch. The Mac itself doesn't ask for confirmation yet, so any nearby Bluetooth device that speaks this protocol could move the cursor while the receiver is running. Quit the receiver when you're not using it.
+- **Pairing** is P-256 ECDH with numeric comparison: the Mac and watch show the same 6-digit code, and both sides
+  confirm. The Mac commits to its nonce first, so a man in the middle can't steer both codes to match.
+  Pairing only works while the Mac's "Pair New Watch…" window is open.
+- **Every connection** starts with a challenge: the Mac sends a random nonce, the watch answers with
+  HMAC-SHA256 under the shared secret. A wrong answer gets the connection refused and all its input ignored.
+- **Every packet** carries a counter and an HMAC under a fresh per-connection key; replays and old-session packets are dropped.
+- The Mac accepts only the paired watch's ID. **Forget** deletes the secret. Secrets live in the Keychain only.
+- Protocol details: `Mac/Sources/WatchPointerCore/SecureProtocol.swift`. Tests: `cd Mac && swift test`.
 
 ## License
 
