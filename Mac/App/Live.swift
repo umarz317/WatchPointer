@@ -8,7 +8,7 @@ final class Live: ObservableObject {
     @Published var phase = Phase.waiting
     @Published var toast: Toast?
     @Published var hovered = false
-    @Published var pointer = CGPoint(x: 0.5, y: 0.5) // 0...1 across the main display
+    @Published var pointer = CGPoint(x: 0.5, y: 0.5) // 0...1 across the display the pointer is on
     @Published var aimLeft = 0.0                     // degrees
     @Published var aimUp = 0.0
     @Published var rate = 0                          // samples per second from the watch
@@ -18,6 +18,29 @@ final class Live: ObservableObject {
     @Published var pinned = UserDefaults.standard.bool(forKey: "pinned") {
         didSet { UserDefaults.standard.set(pinned, forKey: "pinned") }
     }
+
+    // Menu bar state.
+    enum Bluetooth { case starting, on, off, unauthorized, unsupported }
+    enum Pairing: Equatable {
+        case closed
+        case waiting                                           // window open, no watch yet
+        case code(String, watchName: String, watchConfirmed: Bool)
+        case done(String)
+        case failed(String)
+    }
+
+    static var initiallyEnabled: Bool { UserDefaults.standard.object(forKey: "enabled") as? Bool ?? true }
+
+    /// On/Off from the menu. Remembered between runs.
+    @Published var enabled = Live.initiallyEnabled {
+        didSet { UserDefaults.standard.set(enabled, forKey: "enabled") }
+    }
+    @Published var bluetooth = Bluetooth.starting
+    @Published var pairedName: String?     // the one watch this Mac accepts
+    @Published var connectedName: String?  // set while that watch is connected and authenticated
+    @Published var pairing = Pairing.closed
+    @Published var lastRefusal: String?
+    @Published var accessibilityTrusted = false
 
     private var clearToast: DispatchWorkItem?
 

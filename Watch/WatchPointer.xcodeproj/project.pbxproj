@@ -6,7 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		B10000000000000000000020 /* WatchPointerCore in Frameworks */ = {isa = PBXBuildFile; productRef = B10000000000000000000022 /* WatchPointerCore */; };
+		B10000000000000000000021 /* WatchPointerCore in Frameworks */ = {isa = PBXBuildFile; productRef = B10000000000000000000023 /* WatchPointerCore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		B10000000000000000000001 /* WatchPointerMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchPointer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000001 /* WatchPointer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchPointer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -16,6 +22,12 @@
 			path = WatchPointer;
 			sourceTree = "<group>";
 		};
+		B10000000000000000000002 /* MacApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = MacApp;
+			path = ../Mac/App;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -23,6 +35,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B10000000000000000000020 /* WatchPointerCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000021 /* WatchPointerCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -33,6 +54,7 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000002 /* WatchPointer */,
+				B10000000000000000000002 /* MacApp */,
 				A10000000000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +63,7 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000001 /* WatchPointer.app */,
+				B10000000000000000000001 /* WatchPointerMac.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -64,8 +87,34 @@
 				A10000000000000000000002 /* WatchPointer */,
 			);
 			name = WatchPointer;
+			packageProductDependencies = (
+				B10000000000000000000022 /* WatchPointerCore */,
+			);
 			productName = WatchPointer;
 			productReference = A10000000000000000000001 /* WatchPointer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B10000000000000000000006 /* WatchPointerMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1000000000000000000000B /* Build configuration list for PBXNativeTarget "WatchPointerMac" */;
+			buildPhases = (
+				B10000000000000000000007 /* Sources */,
+				B10000000000000000000003 /* Frameworks */,
+				B10000000000000000000008 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B10000000000000000000002 /* MacApp */,
+			);
+			name = WatchPointerMac;
+			packageProductDependencies = (
+				B10000000000000000000023 /* WatchPointerCore */,
+			);
+			productName = WatchPointerMac;
+			productReference = B10000000000000000000001 /* WatchPointerMac.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -87,12 +136,16 @@
 			);
 			mainGroup = A10000000000000000000004;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B10000000000000000000024 /* XCLocalSwiftPackageReference "../Mac" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A10000000000000000000005 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				A10000000000000000000006 /* WatchPointer */,
+				B10000000000000000000006 /* WatchPointerMac */,
 			);
 		};
 /* End PBXProject section */
@@ -105,10 +158,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B10000000000000000000008 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		A10000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000007 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -152,6 +219,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = WatchPointer;
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Sends pointer movement to your Mac.";
+				INFOPLIST_FILE = "WatchPointer-Info.plist";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_WKApplication = YES;
 				INFOPLIST_KEY_WKWatchOnly = YES;
 				MARKETING_VERSION = 1.0;
@@ -172,6 +241,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = WatchPointer;
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Sends pointer movement to your Mac.";
+				INFOPLIST_FILE = "WatchPointer-Info.plist";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_WKApplication = YES;
 				INFOPLIST_KEY_WKWatchOnly = YES;
 				MARKETING_VERSION = 1.0;
@@ -179,6 +250,50 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		B1000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TM82JZ8729;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = WatchPointer;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Receives pointer movement from your paired Apple Watch.";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.loopbreak.watchpointer.mac;
+				PRODUCT_NAME = WatchPointer;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B1000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TM82JZ8729;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = WatchPointer;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Receives pointer movement from your paired Apple Watch.";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.loopbreak.watchpointer.mac;
+				PRODUCT_NAME = WatchPointer;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -203,7 +318,34 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		B1000000000000000000000B /* Build configuration list for PBXNativeTarget "WatchPointerMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1000000000000000000000E /* Debug */,
+				B1000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B10000000000000000000024 /* XCLocalSwiftPackageReference "../Mac" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Mac;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B10000000000000000000022 /* WatchPointerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WatchPointerCore;
+		};
+		B10000000000000000000023 /* WatchPointerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WatchPointerCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A10000000000000000000009 /* Project object */;
 }
